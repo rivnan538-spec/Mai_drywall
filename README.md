@@ -96,3 +96,47 @@ Si no existe, Elioth crea el repo (no se crea automáticamente):
 
 Verificación local: `node --check js/app.js && node --check js/catalogo.js`
 y servir la carpeta con cualquier servidor estático.
+
+## Actualización 23 dic 2026 — precios fijos y visita técnica
+
+- Precios **fijos por medida** (sin «alrededor de»): muro una cara
+  $140/m² mano de obra, $325/m² con material; muro dos caras/división
+  $140/m², $430/m² con material; lambrín igual que una cara; plafón
+  $180–$220/m² mano de obra, $340–$395/m² con material (rango fijo por
+  tipo); cajillo $160–$250/ml; muro curvo $250–$350/m² mano de obra.
+  La calculadora da el total exacto según la medida ingresada.
+- **Cotización personal con visita**: entradas/arcos, muebles,
+  gabinetes/clósets, nichos/repisas y reparaciones complejas. Sin
+  precio cerrado en la página; Elioth cotiza tras la visita.
+- **Visita técnica — $100**: tarjeta visible en el catálogo y opción
+  en el formulario. Incluye hoja con materiales y cantidades
+  necesarias, cotización de costo del trabajo y tiempo de entrega.
+  La solicitud llega por WhatsApp con dirección completa, fecha
+  preferida y descripción del trabajo.
+
+## Cómo reemplazar las imágenes (cuando Elioth pase las suyas)
+
+Las imágenes actuales quedan por ahora. Para cambiarlas archivo por
+archivo, sustituye el archivo en `assets/` conservando el mismo
+nombre (formato JPG, ideal 800 px de ancho, peso ligero para celular):
+
+| Archivo | Dónde se ve |
+|---|---|
+| `assets/hero-tablaroca.jpg` | Portada y tarjeta de visita técnica |
+| `assets/muro-una-cara.jpg` | Muro a una cara |
+| `assets/muro-dos-caras.jpg` | Muro a dos caras y galería |
+| `assets/division-habitacion.jpg` | División de habitación |
+| `assets/plafon-liso.jpg` | Plafón liso |
+| `assets/cajillo-luz.jpg` | Cajillo luz indirecta y galería |
+| `assets/nicho-repisa.jpg` | Nicho/repisa y galería |
+| `assets/gabinete-closet.jpg` | Gabinete/clóset y galería |
+| `assets/entrada-arco.jpg` | Entrada o arco |
+| `assets/muro-curvo.jpg` | Muro curvo |
+| `assets/lambrin.jpg` | Lambrín |
+| `assets/reparacion-huecos.jpg` | Reparación de huecos |
+| `assets/logo-mai.jpg` / `assets/banner-mai.jpg` | Logo Mai |
+
+Si el nombre cambia, actualiza la ruta `imagen:` del servicio en
+`js/catalogo.js`. Tras reemplazar, sube los archivos al repo
+`Mai_drywall` y verifica la página viva. Actualiza
+`assets/CREDITOS.md` con el origen de cada imagen nueva.
