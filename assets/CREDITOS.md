@@ -38,3 +38,18 @@ muro-una-cara-2 https://www.pexels.com/photo/a-man-in-white-shirt-painting-a-hou
 muro-dos-caras-2 https://www.pexels.com/photo/man-doing-construction-work-inside-house-11427524/ ·
 division-habitacion-2 https://www.pexels.com/photo/doorway-and-white-walls-of-a-house-8469938/ ·
 lambrin-2 https://www.pexels.com/photo/comfortable-couch-and-tv-set-in-living-room-decorated-with-wooden-walls-and-creative-lamps-6585760/
+
+Fuentes Pexels de la galería (archivo → foto):
+plafon-liso-2 6474129 · plafon-liso-3 6474202 · plafon-liso-4 6566825 ·
+cajillo-luz-indirecta-2 7005453 · -3 30644177 · -4 6333740 ·
+nicho-repisa-2 24245776 · -3 6835056 · -4 37148739 ·
+gabinete-closet-2 6585745 · -3 6782348 · -4 6585617 ·
+muro-una-cara-2 6473982 · -3 5691637 · -4 6474207 ·
+muro-dos-caras-2 11427524 · -3 38076239 · -4 5493665 ·
+division-habitacion-2 8469938 · -3 7937304 · -4 6489085 ·
+lambrin-2 6585760 · -3 6908560 · -4 6958133 ·
+entrada-arco-2 6615808 · -3 12343286 · -4 4940808 ·
+muro-curvo-2 36887533 · -3 19823768 · -4 36248801 ·
+reparacion-huecos-2 5691637 · -3 5583119 · -4 6473978 ·
+visita-tecnica-2 4981774 · -3 5691667 · -4 8470781
+(URL: https://www.pexels.com/photo/<id>/)
