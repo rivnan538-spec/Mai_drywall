@@ -24,8 +24,8 @@
   }
 
   /* ---------- Servicios + buscador ---------- */
-  var ORDEN_GRUPOS = ["Visita técnica", "Muros y divisiones", "Plafones y cajillos",
-                      "Nichos, gabinetes y clósets", "Entradas, arcos y reparaciones"];
+  var ORDEN_GRUPOS = ["Muros y divisiones", "Plafones y cajillos",
+                      "Nichos, gabinetes y clósets", "Entradas, arcos y reparaciones", "Visita técnica"];
   function pintarServicios(filtro) {
     var contenedor = $("lista-servicios");
     contenedor.innerHTML = "";
@@ -48,12 +48,32 @@
         visibles++;
         var tarjeta = document.createElement("article");
         tarjeta.className = "tarjeta-catalogo";
-        tarjeta.innerHTML = '<img alt="" loading="lazy"><div class="tarjeta-cuerpo">' +
+        tarjeta.innerHTML = '<div class="galeria-trabajo"><img class="galeria-principal" alt="" loading="lazy">' +
+          '<div class="galeria-miniaturas"></div></div><div class="tarjeta-cuerpo">' +
           '<span class="nombre"></span><span class="precio"></span><span class="nota"></span>' +
           '<button type="button" class="boton boton-cotizar">Cotizar</button></div>';
-        var img = tarjeta.querySelector("img");
-        img.src = servicio.imagen;
+        var img = tarjeta.querySelector(".galeria-principal");
+        var fotos = [servicio.imagen].concat(servicio.galeria || []);
+        img.src = fotos[0];
         img.alt = servicio.nombre;
+        var miniaturas = tarjeta.querySelector(".galeria-miniaturas");
+        fotos.forEach(function (foto, indice) {
+          var mini = document.createElement("button");
+          mini.type = "button";
+          mini.className = "miniatura" + (indice === 0 ? " activa" : "");
+          mini.setAttribute("aria-label", "Ver imagen " + (indice + 1) + " de " + servicio.nombre);
+          var miniImg = document.createElement("img");
+          miniImg.src = foto;
+          miniImg.alt = "";
+          miniImg.loading = "lazy";
+          mini.appendChild(miniImg);
+          mini.addEventListener("click", function () {
+            img.src = foto;
+            miniaturas.querySelectorAll(".miniatura").forEach(function (m) { m.classList.remove("activa"); });
+            mini.classList.add("activa");
+          });
+          miniaturas.appendChild(mini);
+        });
         tarjeta.querySelector(".nombre").textContent = servicio.nombre;
         tarjeta.querySelector(".precio").textContent = servicio.precio;
         tarjeta.querySelector(".nota").textContent = servicio.nota;
