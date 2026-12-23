@@ -9,7 +9,7 @@ sin registros. El formulario y la calculadora mandan la solicitud a WhatsApp
 
 - Catálogo visible agrupado (Muros y divisiones / Plafones y cajillos /
   Nichos, gabinetes y clósets / Entradas, arcos y reparaciones): tarjeta
-  con imagen, precios «alrededor de» y botón Cotizar por servicio.
+  con galería de 4 imágenes, precios fijos y botón Cotizar por servicio.
 - Buscador de servicios (con sinónimos, sin acentos).
 - 11 servicios: muro una cara, muro dos caras, división de habitación,
   plafón liso, cajillo de luz indirecta, nicho/repisa, gabinete/clóset,
@@ -65,7 +65,7 @@ ciudad/alcance. No se inventaron precios.
 
 ## Créditos de imágenes
 
-Detalle completo en `assets/CREDITOS.md`: una imagen Pexels por servicio
+Detalle completo en `assets/CREDITOS.md`: imagen principal + galería de 3 extra por servicio (`assets/galeria/<id>-2/3/4.jpg`), Pexels
 (11) más hero, optimizadas a 800 px. Las 6 anteriores fueron reemplazadas.
 
 ## Estructura
@@ -140,3 +140,8 @@ Si el nombre cambia, actualiza la ruta `imagen:` del servicio en
 `js/catalogo.js`. Tras reemplazar, sube los archivos al repo
 `Mai_drywall` y verifica la página viva. Actualiza
 `assets/CREDITOS.md` con el origen de cada imagen nueva.
+
+
+Para reemplazar la galería de un trabajo: sustituye
+`assets/galeria/<id>-2.jpg`, `-3.jpg` y `-4.jpg` conservando nombres,
+o edita la lista `galeria:` del servicio en `js/catalogo.js`.
