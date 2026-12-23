@@ -27,3 +27,14 @@ Optimizadas a 800 px de ancho, JPEG calidad 72, para celular.
 - `logo-mai.jpg`, `banner-mai.jpg`
 
 Las 6 imágenes anteriores fueron reemplazadas y eliminadas del repo.
+
+
+## Galería por trabajo (23 Dic 2026)
+
+Cada servicio tiene 3 imágenes extra en `assets/galeria/<id>-2.jpg`,
+`-3.jpg` y `-4.jpg` (36 en total), de Pexels bajo la misma licencia,
+optimizadas a 800 px JPEG calidad 72. Ejemplos de fuente:
+muro-una-cara-2 https://www.pexels.com/photo/a-man-in-white-shirt-painting-a-house-6473982/ ·
+muro-dos-caras-2 https://www.pexels.com/photo/man-doing-construction-work-inside-house-11427524/ ·
+division-habitacion-2 https://www.pexels.com/photo/doorway-and-white-walls-of-a-house-8469938/ ·
+lambrin-2 https://www.pexels.com/photo/comfortable-couch-and-tv-set-in-living-room-decorated-with-wooden-walls-and-creative-lamps-6585760/
