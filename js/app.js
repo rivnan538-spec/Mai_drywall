@@ -14,8 +14,7 @@
     return "$" + Math.round(n).toLocaleString("es-MX");
   }
   function rango(min, max) {
-    return min === max ? "alrededor de " + dinero(min)
-                       : "alrededor de " + dinero(min) + "–" + dinero(max);
+    return min === max ? dinero(min) : dinero(min) + "–" + dinero(max);
   }
   function mostrarPantalla(nombre) {
     ["inicio", "cotizacion"].forEach(function (p) {
@@ -25,7 +24,7 @@
   }
 
   /* ---------- Servicios + buscador ---------- */
-  var ORDEN_GRUPOS = ["Muros y divisiones", "Plafones y cajillos",
+  var ORDEN_GRUPOS = ["Visita técnica", "Muros y divisiones", "Plafones y cajillos",
                       "Nichos, gabinetes y clósets", "Entradas, arcos y reparaciones"];
   function pintarServicios(filtro) {
     var contenedor = $("lista-servicios");
@@ -82,7 +81,7 @@
   function textoEstimado(e) {
     return e.etiqueta + ": " + e.largo + " m × " + e.medida2 + " m = " +
       e.area.toFixed(2) + " m². Mano de obra " + rango(e.moMin, e.moMax) +
-      "; con material " + rango(e.matMin, e.matMax) + " (estimado, alrededor de).";
+      "; con material " + rango(e.matMin, e.matMax) + ".";
   }
   function actualizarCalculadora() {
     var tipo = $("calc-tipo").value;
@@ -115,7 +114,7 @@
     linea1.textContent = "Tablaroca — " + servicio.nombre;
     var linea2 = document.createElement("span");
     linea2.className = "precio";
-    linea2.textContent = servicio.precio + " (aproximado)";
+    linea2.textContent = servicio.precio;
     caja.appendChild(linea1);
     caja.appendChild(linea2);
     mostrarPantalla("cotizacion");
@@ -126,7 +125,7 @@
       "Hola Mai, quiero cotizar tablaroca.",
       "",
       "Trabajo: " + estado.servicio.nombre,
-      "Precio de referencia: " + estado.servicio.precio + " (aproximado)"
+      "Precio: " + estado.servicio.precio
     ];
     var campos = [
       ["Nombre", "campo-nombre"], ["Teléfono", "campo-telefono"],
@@ -137,7 +136,8 @@
       var valor = $(c[1]).value.trim();
       if (valor) lineas.push(c[0] + ": " + valor);
     });
-    if (estado.estimado) lineas.push("Estimado de la calculadora: " + textoEstimado(estado.estimado));
+    if (estado.estimado) lineas.push("Total de la calculadora: " + textoEstimado(estado.estimado));
+    if (estado.servicio.id === "visita-tecnica") lineas.push("Quiero agendar la visita técnica de $100 (incluye hoja de materiales y cantidades, cotización de costo y tiempo de entrega).");
     lineas.push("Urgencia: " + $("campo-urgencia").value);
     if ($("campo-fecha").value) lineas.push("Fecha deseada: " + $("campo-fecha").value);
     lineas.push("");
@@ -157,7 +157,7 @@
 
     $("btn-no-veo").addEventListener("click", function () {
       abrirCotizacion({ nombre: "Otro trabajo de tablaroca / cotización personalizada",
-                        precio: "por cotizar según el trabajo", nota: "", sinonimos: "" });
+                        precio: "Cotización personal con visita", nota: "", sinonimos: "" });
     });
 
     ["calc-tipo", "calc-largo", "calc-medida2"].forEach(function (id) {
@@ -171,8 +171,8 @@
       var estimado = actualizarCalculadora();
       var mensaje = estimado
         ? "Hola Mai, quiero cotizar tablaroca.\n\n" + textoEstimado(estimado) +
-          "\n\n¿Me confirmas la cotización final?"
-        : "Hola Mai, quiero cotizar tablaroca. ¿Me ayudas con el estimado?";
+          "\n\nEse es el total según la medida. ¿Agendamos?"
+        : "Hola Mai, quiero cotizar tablaroca. ¿Me ayudas con el total según la medida?";
       window.open(enlaceWhatsApp(mensaje), "_blank");
     });
 
