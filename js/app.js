@@ -25,27 +25,45 @@
   }
 
   /* ---------- Servicios + buscador ---------- */
+  var ORDEN_GRUPOS = ["Muros y divisiones", "Plafones y cajillos",
+                      "Nichos, gabinetes y clósets", "Entradas, arcos y reparaciones"];
   function pintarServicios(filtro) {
     var contenedor = $("lista-servicios");
     contenedor.innerHTML = "";
     var q = normalizar(filtro).trim();
     var visibles = 0;
-    SERVICIOS.forEach(function (servicio) {
-      var texto = normalizar(servicio.nombre + " " + servicio.sinonimos + " " + servicio.nota);
-      var coincide = !q || q.split(/\s+/).every(function (p) { return texto.indexOf(p) !== -1; });
-      if (!coincide) return;
-      visibles++;
-      var boton = document.createElement("button");
-      boton.type = "button";
-      boton.className = "tarjeta-servicio tarjeta-con-foto";
-      boton.innerHTML = '<img alt="" loading="lazy"><span class="tarjeta-texto">' +
-        '<span class="nombre"></span><span class="precio"></span><span class="nota"></span></span>';
-      boton.querySelector("img").src = servicio.imagen;
-      boton.querySelector(".nombre").textContent = servicio.nombre;
-      boton.querySelector(".precio").textContent = servicio.precio;
-      boton.querySelector(".nota").textContent = servicio.nota;
-      boton.addEventListener("click", function () { abrirCotizacion(servicio); });
-      contenedor.appendChild(boton);
+    ORDEN_GRUPOS.forEach(function (grupo) {
+      var delGrupo = SERVICIOS.filter(function (servicio) {
+        if (servicio.grupo !== grupo) return false;
+        var texto = normalizar(servicio.nombre + " " + servicio.sinonimos + " " + servicio.nota);
+        return !q || q.split(/\s+/).every(function (p) { return texto.indexOf(p) !== -1; });
+      });
+      if (!delGrupo.length) return;
+      var titulo = document.createElement("h3");
+      titulo.className = "grupo-titulo";
+      titulo.textContent = grupo;
+      contenedor.appendChild(titulo);
+      var rejilla = document.createElement("div");
+      rejilla.className = "rejilla-catalogo";
+      delGrupo.forEach(function (servicio) {
+        visibles++;
+        var tarjeta = document.createElement("article");
+        tarjeta.className = "tarjeta-catalogo";
+        tarjeta.innerHTML = '<img alt="" loading="lazy"><div class="tarjeta-cuerpo">' +
+          '<span class="nombre"></span><span class="precio"></span><span class="nota"></span>' +
+          '<button type="button" class="boton boton-cotizar">Cotizar</button></div>';
+        var img = tarjeta.querySelector("img");
+        img.src = servicio.imagen;
+        img.alt = servicio.nombre;
+        tarjeta.querySelector(".nombre").textContent = servicio.nombre;
+        tarjeta.querySelector(".precio").textContent = servicio.precio;
+        tarjeta.querySelector(".nota").textContent = servicio.nota;
+        tarjeta.querySelector(".boton-cotizar").addEventListener("click", function () {
+          abrirCotizacion(servicio);
+        });
+        rejilla.appendChild(tarjeta);
+      });
+      contenedor.appendChild(rejilla);
     });
     $("sin-resultados").classList.toggle("oculto", visibles > 0);
   }
