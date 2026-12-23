@@ -323,3 +323,15 @@ form input[type="number"]:focus,form input[type="tel"]:focus{border-color:var(--
 .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:28px}
 .galeria img{width:100%;height:210px;object-fit:cover;border-radius:var(--radio)}
 @media (max-width:420px){.hero img{height:220px}.dos-columnas-igual{grid-template-columns:1fr 1fr}.tarjeta-con-foto img{width:60px;height:80px}}
+
+/* Catálogo visible agrupado */
+.grupo-titulo{color:var(--morado-oscuro);font-size:1.2rem;margin:26px 0 12px;border-bottom:3px solid var(--dorado);padding-bottom:6px}
+.rejilla-catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.tarjeta-catalogo{background:#fff;border:2px solid var(--borde);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column}
+.tarjeta-catalogo img{width:100%;height:180px;object-fit:cover;display:block}
+.tarjeta-cuerpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.tarjeta-cuerpo .nombre{font-weight:800;font-size:1.05rem}
+.tarjeta-cuerpo .precio{color:var(--dorado-texto);font-weight:700}
+.tarjeta-cuerpo .nota{color:var(--texto-suave);font-size:.9rem;flex:1}
+.boton-cotizar{margin-top:12px;background:var(--morado);color:var(--dorado);border-color:var(--morado);padding:12px 16px}
+@media (max-width:560px){.rejilla-catalogo{grid-template-columns:1fr 1fr;gap:10px}.tarjeta-catalogo img{height:120px}.tarjeta-cuerpo{padding:10px 12px 12px}.tarjeta-cuerpo .nombre{font-size:.95rem}.tarjeta-cuerpo .precio{font-size:.85rem}.tarjeta-cuerpo .nota{font-size:.8rem}}
