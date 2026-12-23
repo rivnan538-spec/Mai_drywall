@@ -7,6 +7,9 @@ sin registros. El formulario y la calculadora mandan la solicitud a WhatsApp
 
 ## Qué incluye
 
+- Catálogo visible agrupado (Muros y divisiones / Plafones y cajillos /
+  Nichos, gabinetes y clósets / Entradas, arcos y reparaciones): tarjeta
+  con imagen, precios «alrededor de» y botón Cotizar por servicio.
 - Buscador de servicios (con sinónimos, sin acentos).
 - 11 servicios: muro una cara, muro dos caras, división de habitación,
   plafón liso, cajillo de luz indirecta, nicho/repisa, gabinete/clóset,
@@ -62,18 +65,8 @@ ciudad/alcance. No se inventaron precios.
 
 ## Créditos de imágenes
 
-Detalle completo en `assets/CREDITOS.md`. Fotos Pexels (licencia Pexels,
-uso comercial gratuito, atribución por cortesía):
-
-- `plafon-lijado.jpg` — Tima Miroshnichenko — https://www.pexels.com/photo/man-polishing-the-ceiling-6474129/
-- `muro-tablaroca-verde.jpg` — Tima Miroshnichenko — https://www.pexels.com/photo/photo-of-green-wall-being-repaired-6474207/
-- `acabado-pasta-espatula.jpg` — Ksenia Chernaya — https://www.pexels.com/photo/crop-man-plastering-wall-at-home-5691637/
-- `instalacion-bano.jpg` — DΛVΞ GΛRCIΛ — https://www.pexels.com/photo/home-renovation-man-installing-drywall-in-bathroom-38076239/
-- `trabajadores-muro.jpg` — Antoni Shkraba — https://www.pexels.com/photo/a-construction-workers-working-on-the-wall-of-a-house-5493665/
-- `plafon-muro-terminado.jpg` — cottonbro studio — https://www.pexels.com/photo/ceiling-and-a-gray-wall-of-a-building-6566825/
-- `logo-mai.jpg`, `banner-mai.jpg` — propios de Mai.
-
-No hay foto libre adecuada de nicho terminado; no se usó ninguna engañosa.
+Detalle completo en `assets/CREDITOS.md`: una imagen Pexels por servicio
+(11) más hero, optimizadas a 800 px. Las 6 anteriores fueron reemplazadas.
 
 ## Estructura
 
