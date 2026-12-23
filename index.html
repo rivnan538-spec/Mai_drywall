@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mai Drywall — Tablaroca en Puebla</title>
+  <meta name="description" content="Mai Drywall: muros, divisiones, plafones, cajillos, nichos y reparaciones de tablaroca en Puebla. Calcula tu estimado y cotiza por WhatsApp, sin registro.">
+  <meta name="theme-color" content="#4b1480">
+  <link rel="icon" href="assets/logo-mai.jpg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <img class="logo" src="assets/logo-mai.jpg" alt="Mai — Técnicos para tu hogar">
+    <div class="encabezado-texto">
+      <p class="marca">Mai Drywall</p>
+      <p class="lema">Tablaroca · Técnicos para tu hogar · Puebla</p>
+    </div>
+    <a class="boton-asesor" id="btn-asesor-top" href="#" target="_blank" rel="noopener">Hablar con un asesor</a>
+  </header>
+
+  <main>
+    <section id="pantalla-inicio" class="pantalla activa">
+      <div class="hero">
+        <img src="assets/plafon-lijado.jpg" alt="Trabajador lijando un plafón de tablaroca">
+        <div class="hero-texto">
+          <h1>Tablaroca en Puebla, sin registro</h1>
+          <p>Muros, divisiones, plafones y detalles. Precios «alrededor de», mano de obra o con material. Cotiza por WhatsApp.</p>
+        </div>
+      </div>
+
+      <label class="buscador">
+        <span class="buscador-icono" aria-hidden="true">⌕</span>
+        <input type="search" id="buscador" placeholder="Busca: muro, plafón, cajillo, nicho, hueco…" autocomplete="off">
+      </label>
+
+      <h2>Servicios de tablaroca</h2>
+      <div id="lista-servicios" class="lista-servicios"></div>
+      <div id="sin-resultados" class="sin-resultados oculto">
+        <p>No encontramos ese trabajo en la lista.</p>
+        <button class="boton boton-secundario" id="btn-no-veo">Otro trabajo de tablaroca / cotización personalizada</button>
+      </div>
+
+      <section class="calculadora" aria-labelledby="calc-titulo">
+        <h2 id="calc-titulo">Calculadora de estimado</h2>
+        <p class="subtitulo">Muro a una o dos caras, o plafón liso. Es un estimado «alrededor de», no la cotización final.</p>
+        <form id="form-calculadora" novalidate>
+          <label>Tipo de trabajo
+            <select id="calc-tipo">
+              <option value="una-cara">Muro a una cara</option>
+              <option value="dos-caras">Muro a dos caras</option>
+              <option value="plafon">Plafón liso</option>
+            </select>
+          </label>
+          <div class="dos-columnas-igual">
+            <label>Largo (m)
+              <input type="number" id="calc-largo" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 4">
+            </label>
+            <label><span id="calc-medida2-etiqueta">Alto (m)</span>
+              <input type="number" id="calc-medida2" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 2.44">
+            </label>
+          </div>
+          <div id="calc-resultado" class="calc-resultado oculto" aria-live="polite"></div>
+          <button type="submit" class="boton boton-whatsapp">Enviar este estimado por WhatsApp</button>
+          <button type="button" class="boton" id="btn-calc-cotizar">Completar cotización con estos datos</button>
+        </form>
+        <p class="nota">No incluye puerta/vano, pintura, sellador, aislante ni luminarias. Trabajos chicos pueden cotizarse como mínimo global, no por m².</p>
+      </section>
+
+      <div class="confianza">
+        <p><strong>Cómo funciona:</strong> eliges el trabajo, mandas tu solicitud por WhatsApp y te confirmamos la cotización antes de cualquier pago. Sin registro y sin contraseña.</p>
+        <p class="nota">Los precios son aproximados («alrededor de»). La cotización final depende de medidas, acceso, acabado y material elegido.</p>
+      </div>
+
+      <div class="salidas">
+        <a class="boton boton-whatsapp" id="btn-asesor" href="#" target="_blank" rel="noopener">Hablar con un asesor</a>
+      </div>
+
+      <section class="galeria" aria-label="Trabajos de tablaroca">
+        <img src="assets/trabajadores-muro.jpg" alt="Equipo trabajando un muro interior de tablaroca" loading="lazy">
+        <img src="assets/acabado-pasta-espatula.jpg" alt="Aplicación de pasta de acabado con espátula" loading="lazy">
+        <img src="assets/instalacion-bano.jpg" alt="Instalación de tablaroca en baño" loading="lazy">
+        <img src="assets/plafon-muro-terminado.jpg" alt="Encuentro terminado de plafón y muro" loading="lazy">
+      </section>
+    </section>
+
+    <section id="pantalla-cotizacion" class="pantalla">
+      <button class="boton-volver" data-volver="inicio">← Volver</button>
+      <h2>Tu cotización de tablaroca</h2>
+      <p class="servicio-elegido" id="servicio-elegido"></p>
+
+      <form id="form-cotizacion" novalidate>
+        <div class="dos-columnas-igual">
+          <label>Tu nombre
+            <input type="text" id="campo-nombre" placeholder="Ej. María" autocomplete="name">
+          </label>
+          <label>Tu teléfono / WhatsApp
+            <input type="tel" id="campo-telefono" placeholder="Ej. 221 000 0000" autocomplete="tel">
+          </label>
+        </div>
+
+        <label>Describe brevemente tu trabajo
+          <textarea id="campo-descripcion" rows="3" placeholder="Ej. Quiero dividir una recámara con muro a dos caras y puerta"></textarea>
+        </label>
+
+        <label>Medidas o cantidad (si aplica)
+          <input type="text" id="campo-medidas" placeholder="Ej. 4 m × 2.44 m, 10 m², 6 metros lineales…">
+        </label>
+
+        <div class="dos-columnas">
+          <label>Dirección completa
+            <input type="text" id="campo-direccion" placeholder="Ej. Calle, número, colonia" autocomplete="street-address">
+          </label>
+          <label>Código postal
+            <input type="text" id="campo-cp" placeholder="72000" inputmode="numeric" maxlength="5" autocomplete="postal-code">
+          </label>
+        </div>
+
+        <label>¿Qué tan urgente es?
+          <select id="campo-urgencia">
+            <option value="Sin prisa, esta semana">Sin prisa, esta semana</option>
+            <option value="En los próximos días">En los próximos días</option>
+            <option value="Hoy o mañana">Hoy o mañana</option>
+            <option value="Urgencia ahora">Urgencia ahora</option>
+          </select>
+        </label>
+
+        <label>Fecha deseada (opcional)
+          <input type="date" id="campo-fecha">
+        </label>
+
+        <label class="campo-foto">Foto del espacio o del problema (opcional)
+          <input type="file" id="campo-foto" accept="image/*">
+          <span class="nota">La foto se ve aquí como vista previa. Al abrir WhatsApp, adjúntala en el chat: por seguridad, la foto no viaja dentro del enlace.</span>
+        </label>
+        <img id="foto-previa" class="foto-previa oculto" alt="Vista previa de tu foto">
+
+        <p class="nota">Precio aproximado («alrededor de»). Te confirmamos la cotización final por WhatsApp antes de cualquier pago.</p>
+        <button type="submit" class="boton boton-whatsapp boton-grande">Enviar solicitud por WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mai Drywall · Tablaroca · Puebla, México</p>
+    <p class="nota">Cotiza sin registro por WhatsApp.</p>
+  </footer>
+
+  <script src="js/catalogo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
