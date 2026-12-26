@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Mai Drywall — Tablaroca en Puebla</title>
-  <meta name="description" content="Mai Drywall: muros, divisiones, plafones, cajillos, nichos y reparaciones de tablaroca en Puebla. Precios fijos por medida, visita técnica $100 y cotización por WhatsApp.">
+  <title>Mai Drywall — Tablaroca en Puebla · Soy Elioth</title>
+  <meta name="description" content="Soy Elioth. Tablaroca solamente en Puebla y alrededores cercanos: muros, divisiones, plafones y cajillos. Yo mido e instalo. Precios fijos por medida, visita técnica $100 y cotización por WhatsApp.">
   <meta name="theme-color" content="#4b1480">
   <link rel="icon" href="assets/logo-mai.jpg">
   <link rel="manifest" href="manifest.webmanifest">
@@ -15,18 +15,24 @@
     <img class="logo" src="assets/logo-mai.jpg" alt="Mai — Técnicos para tu hogar">
     <div class="encabezado-texto">
       <p class="marca">Mai Drywall</p>
-      <p class="lema">Tablaroca · Técnicos para tu hogar · Puebla</p>
+      <p class="lema">Tablaroca · Soy Elioth · Solo Puebla</p>
     </div>
-    <a class="boton-asesor" id="btn-asesor-top" href="#" target="_blank" rel="noopener">Hablar con un asesor</a>
+    <a class="boton-whatsapp-top" id="btn-whatsapp-top" href="https://wa.me/522212526337?text=Hola%20Elioth%2C%20quiero%20cotizar%20tablaroca%20en%20Puebla." target="_blank" rel="noopener">Hablar conmigo por WhatsApp</a>
   </header>
 
   <main>
     <section id="pantalla-inicio" class="pantalla activa">
       <div class="hero">
-        <img src="assets/hero-tablaroca.jpg" alt="Trabajador aplicando acabado a un muro de tablaroca">
+        <img src="assets/hero-tablaroca.jpg" alt="Foto de referencia: acabado de un muro de tablaroca con pasta">
         <div class="hero-texto">
+          <p class="zona-badge">Servicio solamente en Puebla y alrededores cercanos</p>
           <h1>Tablaroca en Puebla</h1>
-          <p>Muros, divisiones, plafones y detalles. Precios fijos por medida, mano de obra o con material. Visita técnica $100. Cotiza por WhatsApp.</p>
+          <p>Soy Elioth. Yo mido e instalo: muros, divisiones, plafones y detalles, con precios fijos por medida, mano de obra o con material. Visita técnica $100.</p>
+          <div class="hero-botones">
+            <a class="boton boton-whatsapp" id="btn-whatsapp-hero" href="https://wa.me/522212526337?text=Hola%20Elioth%2C%20quiero%20cotizar%20tablaroca%20en%20Puebla." target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+            <a class="boton boton-claro" href="#catalogo">Ver precios fijos</a>
+          </div>
+          <p class="hero-nota">Foto de referencia del tipo de trabajo.</p>
         </div>
       </div>
 
@@ -35,17 +41,30 @@
         <input type="search" id="buscador" placeholder="Busca: muro, plafón, cajillo, nicho, hueco…" autocomplete="off">
       </label>
 
-      <h2>Catálogo de tablaroca</h2>
-      <p class="subtitulo">Mira los trabajos, compara precios fijos por medida y toca Cotizar en el que necesitas. Entradas, muebles, gabinetes y nichos: cotización personal con visita.</p>
+      <h2 id="catalogo">Catálogo de tablaroca</h2>
+      <p class="subtitulo">Mira los trabajos, compara mis precios fijos por medida y toca Cotizar por WhatsApp en el que necesitas. Entradas, muebles, gabinetes y nichos te los cotizo en persona, con visita.</p>
+      <p class="nota-fotos"><strong>Fotos de referencia de los trabajos:</strong> muestran el tipo de trabajo que puedes pedir. Todavía no son fotos de mis obras; cuando tenga las mías, las cambio aquí.</p>
       <div id="lista-servicios" class="lista-servicios"></div>
       <div id="sin-resultados" class="sin-resultados oculto">
-        <p>No encontramos ese trabajo en la lista.</p>
-        <button class="boton boton-secundario" id="btn-no-veo">Otro trabajo de tablaroca / cotización personalizada</button>
+        <p>No veo ese trabajo en mi lista.</p>
+        <button class="boton boton-secundario" id="btn-no-veo">Otro trabajo de tablaroca / cotización personal</button>
       </div>
+
+      <section class="ejemplo" aria-labelledby="ejemplo-titulo">
+        <h2 id="ejemplo-titulo">Ejemplo con medidas reales</h2>
+        <p class="subtitulo">Un muro de 3.0 m de largo × 2.5 m de alto = <strong>7.5 m²</strong>. Con mis precios fijos, el total queda así:</p>
+        <ul class="ejemplo-lista">
+          <li><span>Muro a una cara, solo mano de obra</span><strong>7.5 m² × $140 = $1,050</strong></li>
+          <li><span>Muro a una cara, con material</span><strong>7.5 m² × $325 = $2,438</strong></li>
+          <li><span>Muro a dos caras, solo mano de obra</span><strong>7.5 m² × $140 = $1,050</strong></li>
+          <li><span>Muro a dos caras, con material</span><strong>7.5 m² × $430 = $3,225</strong></li>
+        </ul>
+        <p class="nota">Incluye bastidor, placa, cinta, pasta y lijado, listo para pintar. No incluye pintura, puerta/vano, contactos ni aislante. Si tu medida es otra, el total cambia solo por los m²: pruébalo en la calculadora.</p>
+      </section>
 
       <section class="calculadora" aria-labelledby="calc-titulo">
         <h2 id="calc-titulo">Calculadora de precio fijo</h2>
-        <p class="subtitulo">Muro a una o dos caras, o plafón liso. El total es exacto según la medida que ingreses.</p>
+        <p class="subtitulo">Muro a una o dos caras, o plafón liso. En muros el total es fijo según la medida que escribas. En plafón el precio es un rango según la altura y el tipo de plafón; el punto exacto del rango te lo confirmo por escrito en WhatsApp antes de empezar.</p>
         <form id="form-calculadora" novalidate>
           <label>Tipo de trabajo
             <select id="calc-tipo">
@@ -56,48 +75,95 @@
           </label>
           <div class="dos-columnas-igual">
             <label>Largo (m)
-              <input type="number" id="calc-largo" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 4">
+              <input type="number" id="calc-largo" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 3">
             </label>
             <label><span id="calc-medida2-etiqueta">Alto (m)</span>
-              <input type="number" id="calc-medida2" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 2.44">
+              <input type="number" id="calc-medida2" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 2.5">
             </label>
           </div>
+          <p id="calc-error" class="error oculto" aria-live="polite"></p>
           <div id="calc-resultado" class="calc-resultado oculto" aria-live="polite"></div>
-          <button type="submit" class="boton boton-whatsapp">Enviar este total por WhatsApp</button>
+          <button type="submit" class="boton boton-whatsapp">Cotizar por WhatsApp con este cálculo</button>
           <button type="button" class="boton" id="btn-calc-cotizar">Completar cotización con estos datos</button>
         </form>
-        <p class="nota">No incluye puerta/vano, pintura, sellador, aislante ni luminarias. Trabajos chicos pueden cotizarse como mínimo global, no por m².</p>
+        <p class="nota">Incluye bastidor o estructura, placa, cinta, pasta y lijado, listo para pintar. No incluye puerta/vano, pintura, sellador, aislante ni luminarias. En trabajos muy chicos te digo si conviene un mínimo global en vez de cobrar por m², antes de empezar.</p>
       </section>
 
-      <div class="confianza">
-        <p><strong>Cómo funciona:</strong> eliges el trabajo, mandas tu solicitud por WhatsApp y te confirmamos la cotización antes de cualquier pago.</p>
-        <p class="nota">Precios fijos por m²/ml en trabajos por medida. Entradas, muebles, gabinetes, nichos y reparaciones complejas: cotización personal con visita técnica de $100, que incluye hoja de materiales y cantidades, costo del trabajo y tiempo de entrega.</p>
-      </div>
+      <section class="confianza" aria-labelledby="confianza-titulo">
+        <h2 id="confianza-titulo">Trabajo solo, y te atiendo yo</h2>
+        <p><strong>Soy Elioth, yo mido e instalo.</strong> No te mando a otra persona: quien te cotiza por WhatsApp es quien va a tu casa.</p>
+        <p><strong>Servicio solamente en Puebla y alrededores cercanos.</strong> Si tu trabajo queda fuera de esa zona, dímelo en el mensaje y te digo con honestidad si puedo ir.</p>
+        <ol class="pasos">
+          <li>Me mandas foto del espacio y la medida por WhatsApp, o completas la cotización aquí.</li>
+          <li>Te digo el total con precio fijo por medida. Si tu trabajo es de cotización personal, agendamos la visita técnica de $100.</li>
+          <li>Te dejo la cotización por escrito en WhatsApp antes de cualquier pago.</li>
+          <li>Instalo y te entrego lijado, listo para pintar. La pintura va aparte.</li>
+        </ol>
+        <p class="nota">Precios fijos por m²/ml en trabajos por medida. Entradas, muebles, gabinetes, nichos y reparaciones complejas: cotización personal con visita técnica de $100, que incluye hoja de materiales y cantidades, cotización de costo del trabajo y tiempo de entrega.</p>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-titulo">
+        <h2 id="faq-titulo">Antes de pedirlo: límites honestos</h2>
+        <details>
+          <summary>¿La tablaroca sirve como muro de carga?</summary>
+          <p>No. La tablaroca divide espacios y da acabado; no sustituye un muro de carga ni sostiene losa o techo. Si necesitas cargar algo pesado sobre el muro, avísame antes de cerrarlo.</p>
+        </details>
+        <details>
+          <summary>Quiero colgar una TV o una repisa, ¿se puede?</summary>
+          <p>Sí, si me avisas antes de cerrar el muro: dejo el refuerzo en el bastidor donde va a ir. Si el muro ya está cerrado, colgar peso directo en la placa no es seguro.</p>
+        </details>
+        <details>
+          <summary>¿El precio incluye pintura?</summary>
+          <p>No. Te entrego junteado y lijado, listo para pintar. La pintura y el sellador van aparte.</p>
+        </details>
+        <details>
+          <summary>¿En cuánto tiempo queda listo?</summary>
+          <p>El bastidor y la placa avanzan rápido, pero la pasta necesita secar entre capa y capa: un muro listo para pintar toma días, no horas. El tiempo de tu trabajo te lo digo en la cotización, sin prometer imposibles.</p>
+        </details>
+        <details>
+          <summary>¿Sirve dentro de la regadera?</summary>
+          <p>La placa común no va en regadera ni donde le caiga agua directa. Si tu trabajo es en baño o zona húmeda, dímelo desde el primer mensaje para cotizarte el material correcto o decirte si no es trabajo para tablaroca común.</p>
+        </details>
+        <details>
+          <summary>¿Por qué el plafón es un rango y no un precio único?</summary>
+          <p>Porque depende de la altura y del tipo de plafón. El rango es fijo: $180–$220/m² mano de obra, $340–$395/m² con material. El punto exacto dentro del rango te lo confirmo por escrito en WhatsApp antes de empezar, no después.</p>
+        </details>
+        <details>
+          <summary>¿En qué zona trabajas?</summary>
+          <p>Solamente en Puebla y alrededores cercanos. Escríbeme tu colonia en la cotización y te confirmo si llego.</p>
+        </details>
+      </section>
 
       <div class="salidas">
-        <a class="boton boton-whatsapp" id="btn-asesor" href="#" target="_blank" rel="noopener">Hablar con un asesor</a>
+        <a class="boton boton-whatsapp" id="btn-whatsapp" href="https://wa.me/522212526337?text=Hola%20Elioth%2C%20quiero%20cotizar%20tablaroca%20en%20Puebla." target="_blank" rel="noopener">Hablar conmigo por WhatsApp</a>
       </div>
 
-      <section class="galeria" aria-label="Trabajos de tablaroca">
-        <img src="assets/muro-dos-caras.jpg" alt="Acabado de muro de tablaroca" loading="lazy">
-        <img src="assets/cajillo-luz.jpg" alt="Plafón con cajillo de luz indirecta" loading="lazy">
-        <img src="assets/nicho-repisa.jpg" alt="Nicho y repisas empotradas" loading="lazy">
-        <img src="assets/gabinete-closet.jpg" alt="Clóset con entrepaños" loading="lazy">
+      <section class="galeria-bloque" aria-labelledby="galeria-titulo">
+        <h2 id="galeria-titulo">Fotos de referencia de los trabajos</h2>
+        <p class="nota">Imágenes de referencia del tipo de trabajo, no de mis obras todavía.</p>
+        <div class="galeria">
+          <img src="assets/muro-dos-caras.jpg" alt="Foto de referencia: acabado de muro de tablaroca" loading="lazy">
+          <img src="assets/cajillo-luz.jpg" alt="Foto de referencia: plafón con cajillo de luz indirecta" loading="lazy">
+          <img src="assets/nicho-repisa.jpg" alt="Foto de referencia: nicho y repisas empotradas" loading="lazy">
+          <img src="assets/gabinete-closet.jpg" alt="Foto de referencia: clóset con entrepaños" loading="lazy">
+        </div>
       </section>
     </section>
 
     <section id="pantalla-cotizacion" class="pantalla">
       <button class="boton-volver" data-volver="inicio">← Volver</button>
       <h2>Tu cotización de tablaroca</h2>
+      <p class="subtitulo">Cuéntame tu trabajo y te respondo yo, Elioth. Servicio solamente en Puebla y alrededores cercanos.</p>
       <p class="servicio-elegido" id="servicio-elegido"></p>
 
       <form id="form-cotizacion" novalidate>
+        <div id="errores-formulario" class="errores oculto" aria-live="polite"></div>
         <div class="dos-columnas-igual">
-          <label>Tu nombre
-            <input type="text" id="campo-nombre" placeholder="Ej. María" autocomplete="name">
+          <label>Tu nombre *
+            <input type="text" id="campo-nombre" placeholder="Ej. María" autocomplete="name" required>
           </label>
-          <label>Tu teléfono / WhatsApp
-            <input type="tel" id="campo-telefono" placeholder="Ej. 221 000 0000" autocomplete="tel">
+          <label>Tu teléfono / WhatsApp (10 dígitos) *
+            <input type="tel" id="campo-telefono" placeholder="Ej. 221 000 0000" autocomplete="tel" inputmode="tel" required>
           </label>
         </div>
 
@@ -106,15 +172,15 @@
         </label>
 
         <label>Medidas o cantidad (si aplica)
-          <input type="text" id="campo-medidas" placeholder="Ej. 4 m × 2.44 m, 10 m², 6 metros lineales…">
+          <input type="text" id="campo-medidas" placeholder="Ej. 3 m × 2.5 m, 7.5 m², 6 metros lineales…">
         </label>
 
         <div class="dos-columnas">
-          <label>Dirección completa
-            <input type="text" id="campo-direccion" placeholder="Ej. Calle, número, colonia" autocomplete="street-address">
+          <label>Dirección completa *
+            <input type="text" id="campo-direccion" placeholder="Ej. Calle, número, colonia, Puebla" autocomplete="street-address" required>
           </label>
-          <label>Código postal
-            <input type="text" id="campo-cp" placeholder="72000" inputmode="numeric" maxlength="5" autocomplete="postal-code">
+          <label>Código postal *
+            <input type="text" id="campo-cp" placeholder="72000" inputmode="numeric" maxlength="5" autocomplete="postal-code" required>
           </label>
         </div>
 
@@ -137,16 +203,24 @@
         </label>
         <img id="foto-previa" class="foto-previa oculto" alt="Vista previa de tu foto">
 
-        <p class="nota">En trabajos por medida el precio es fijo según tu medida. En cotización personal con visita, el costo se define en la visita técnica de $100.</p>
+        <p class="nota">* Datos necesarios para enviar. En trabajos por medida el precio es fijo según tu medida. En cotización personal con visita, el costo se define en la visita técnica de $100. Te dejo la cotización por escrito en WhatsApp antes de cualquier pago.</p>
         <button type="submit" class="boton boton-whatsapp boton-grande">Enviar solicitud por WhatsApp</button>
       </form>
     </section>
   </main>
 
   <footer>
-    <p>Mai Drywall · Tablaroca · Puebla, México</p>
-    <p class="nota">Cotiza por WhatsApp.</p>
+    <p>Mai Drywall · Soy Elioth · Tablaroca</p>
+    <p><strong>Servicio solamente en Puebla y alrededores cercanos.</strong></p>
+    <p class="nota">Cotiza por WhatsApp: <a href="https://wa.me/522212526337?text=Hola%20Elioth%2C%20quiero%20cotizar%20tablaroca%20en%20Puebla." target="_blank" rel="noopener">221 252 6337</a></p>
   </footer>
+
+  <noscript>
+    <div class="noscript">
+      <p><strong>Soy Elioth, tablaroca solamente en Puebla y alrededores cercanos.</strong> Yo mido e instalo. Precios fijos: muro $140/m² mano de obra, $325/m² con material a una cara y $430/m² a dos caras; plafón $180–$220/m² mano de obra, $340–$395/m² con material, según altura y tipo. Visita técnica $100.</p>
+      <p>Para cotizar, escríbeme por WhatsApp al <a href="https://wa.me/522212526337?text=Hola%20Elioth%2C%20quiero%20cotizar%20tablaroca%20en%20Puebla.">221 252 6337</a> con tu nombre, colonia, foto del espacio y medida.</p>
+    </div>
+  </noscript>
 
   <script src="js/catalogo.js"></script>
   <script src="js/app.js"></script>
