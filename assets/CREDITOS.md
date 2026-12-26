@@ -1,4 +1,4 @@
-# Créditos de imágenes — Mai_Drywall
+# Créditos de imágenes — Mai_drywall
 
 Actualizadas el 23 de diciembre de 2026 desde Pexels: una imagen por
 servicio del catálogo, más hero. Licencia Pexels: uso gratuito, incluido
@@ -6,6 +6,9 @@ comercial; la atribución no es obligatoria, se conserva aquí por cortesía
 y trazabilidad. No usarlas para sugerir que las personas fotografiadas
 respaldan a Mai, ni como marca/logotipo, ni revenderlas sin modificar.
 Optimizadas a 800 px de ancho, JPEG calidad 72, para celular.
+En la página están etiquetadas como fotos de referencia de los
+trabajos: no son portafolio de Elioth. Se sustituyen por fotos
+propias cuando existan.
 
 | Archivo | Servicio | Fuente |
 |---|---|---|
@@ -24,7 +27,7 @@ Optimizadas a 800 px de ancho, JPEG calidad 72, para celular.
 
 ## Propios de Mai
 
-- `logo-mai.jpg`, `banner-mai.jpg`
+- `logo-mai.jpg`
 
 Las 6 imágenes anteriores fueron reemplazadas y eliminadas del repo.
 
