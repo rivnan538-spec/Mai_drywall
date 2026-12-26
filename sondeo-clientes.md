@@ -8,6 +8,6 @@ anotar respuesta y fecha. No pedir datos sensibles.
 3. ¿Prefieres precio solo mano de obra o con material incluido?
 4. ¿En qué colonia de Puebla es el trabajo?
 5. ¿Para cuándo lo necesitas: esta semana, este mes o sin prisa?
-6. ¿Ya pediste otra cotización? ¿De cuánto fue, alrededor de?
+6. ¿Ya pediste otra cotización? ¿De cuánto fue, más o menos?
 7. ¿Qué te importa más: precio, rapidez, acabado listo para pintar o garantía?
-8. ¿Te sirve cotizar por WhatsApp con foto y medidas, sin registro?
+8. ¿Te sirve cotizar conmigo por WhatsApp con foto y medidas?
