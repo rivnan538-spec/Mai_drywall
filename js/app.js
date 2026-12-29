@@ -110,7 +110,7 @@
       e.area.toFixed(2) + " m². Mano de obra " + rango(e.moMin, e.moMax) +
       "; con material " + rango(e.matMin, e.matMax) + ".";
     return e.esRango
-      ? base + " Es un rango según la altura y el tipo de plafón; el punto exacto me lo confirmas por escrito en WhatsApp."
+      ? base + " Con material es un rango según perímetro y tipo de plafón; el punto exacto me lo confirmas por escrito en WhatsApp."
       : base + " Total fijo según esa medida.";
   }
   function errorCalculadora(mensaje) {
@@ -133,7 +133,7 @@
       "Con material: " + rango(e.matMin, e.matMax)
     ];
     if (e.esRango) {
-      lineas.push("Rango según la altura y el tipo de plafón. El punto exacto te lo confirmo por escrito en WhatsApp antes de empezar.");
+      lineas.push("Con material, rango según perímetro y tipo de plafón; mano de obra fija. El punto exacto te lo confirmo por escrito en WhatsApp antes de empezar.");
     } else {
       lineas.push("Total fijo según esa medida.");
     }
@@ -322,7 +322,7 @@
       var estimado = estimadoValido();
       if (!estimado) return;
       var cierre = estimado.esRango
-        ? "¿Me confirmas el punto exacto del rango según la altura y el tipo?"
+        ? "¿Me confirmas el punto exacto con material según perímetro y tipo?"
         : "Ese es el total fijo según la medida. ¿Agendamos?";
       var mensaje = "Hola Elioth, quiero cotizar tablaroca en Puebla.\n\n" +
         textoEstimado(estimado) + "\n\n" + cierre;
