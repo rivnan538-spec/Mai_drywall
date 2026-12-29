@@ -31,9 +31,9 @@ Página viva: https://rivnan538-spec.github.io/Mai_drywall/
 - Ejemplo calculado en la página: muro 3.0 × 2.5 m = 7.5 m², con totales
   de mano de obra y con material a una y dos caras.
 - Calculadora m²: muro una/dos caras (largo × alto) con total fijo según
-  la medida, y plafón liso (largo × ancho) como **rango según la altura y
-  el tipo de plafón**; el punto exacto se confirma por escrito en WhatsApp
-  antes de empezar. Sin medidas válidas, la calculadora avisa y no envía.
+  la medida, y techo falso/plafón liso (largo × ancho), mano de obra fija $200/m² y
+  con material como **rango según perímetro y tipo**; el punto exacto se
+  confirma por escrito en WhatsApp antes de empezar. Sin medidas válidas, la calculadora avisa y no envía.
   El cálculo solo viaja con su propio servicio: abrir otra tarjeta no lo
   arrastra.
 - Formulario con validación: nombre, teléfono a 10 dígitos, dirección
@@ -51,31 +51,33 @@ Página viva: https://rivnan538-spec.github.io/Mai_drywall/
 
 ## Precios fijos de la página (MXN)
 
-Precios **fijos por medida**, decisión de Elioth (23 dic 2026). En plafón,
-cajillo y muro curvo el precio fijo es un rango por tipo; el punto exacto
-se confirma por escrito antes de empezar.
+Precios **fijos por medida**, actualizados 29 dic 2026 a los del catálogo
+WhatsApp Business de Elioth (mano de obra, sin material, pintura aparte,
+acabado tradicional de pasta de yeso). En cajillo y muro curvo el precio
+fijo es un rango por tipo; el punto exacto se confirma por escrito antes
+de empezar.
 
 | Servicio | Mano de obra | Con material |
 |---|---:|---:|
-| Muro una cara | $140/m² | $325/m² |
-| Muro dos caras | $140/m² | $430/m² |
-| División de habitación | $140/m² | $430/m²; puerta/vano con visita |
-| Lambrín (una cara) | $140/m² | $325/m² |
-| Plafón liso | $180–$220/m² según altura y tipo | $340–$395/m² |
+| Muro una cara | $100/m² | $285/m² |
+| Muro dos caras | $120/m² | $410/m² |
+| División de habitación | $120/m² | $410/m²; puerta/vano con visita |
+| Lambrín (una cara) | $100/m² | $285/m² |
+| Techo falso / plafón liso | $200/m² | $360–$375/m² según perímetro y tipo |
 | Cajillo luz indirecta | $160–$250/ml | se cotiza por escrito según diseño |
 | Muro curvo | $250–$350/m² | se cotiza por escrito según radio |
-| Nicho/repisa | cotización personal con visita | cotización personal con visita |
-| Gabinete/clóset | cotización personal con visita | cotización personal con visita |
+| Gabinete/nichos TV | $500/m² de frente | material según cotización con visita |
+| Clóset | $500/m² frontal | material según cotización con visita |
 | Entrada/arco | cotización personal con visita | cotización personal con visita |
 | Reparación de huecos | cotización personal con visita | cotización personal con visita |
 | Visita técnica | $100 por visita | — |
 
-Ejemplo: muro 3.0 × 2.5 m = 7.5 m². Una cara: $1,050 mano de obra,
-$2,438 con material. Dos caras: $1,050 mano de obra, $3,225 con material.
+Ejemplo: muro 3.0 × 2.5 m = 7.5 m². Una cara: $750 mano de obra,
+$2,138 con material. Dos caras: $900 mano de obra, $3,075 con material.
 
-**Cotización personal con visita**: entradas/arcos, muebles,
-gabinetes/clósets, nichos/repisas y reparaciones complejas. Sin precio
-cerrado en la página; Elioth cotiza tras la visita.
+**Cotización personal con visita**: entradas/arcos y reparaciones
+complejas, y el material de clósets/gabinetes (mano de obra fija
+$500/m² frontal). Elioth cotiza el material tras la visita.
 
 **Visita técnica — $100** (tarjeta hasta abajo del catálogo): incluye hoja
 con materiales y cantidades necesarias, cotización de costo del trabajo y
@@ -89,9 +91,10 @@ pintura, sellador, puerta/vano, contactos, aislante ni luminarias.
 ### De dónde salieron los precios (investigación 23 dic 2026)
 
 Material (Home Depot México, precio/existencia en Puebla no verificados en
-su momento): una cara ~$185/m², dos caras ~$290/m², plafón ~$155/m² +
-perímetro. De ahí: 140+185=325, 140+290=430, plafón 180–220 + material
-≈ 340–395. Investigaciones locales:
+su momento): una cara ~$185/m², dos caras ~$290/m², plafón ~$160–$175/m²
+según perímetro/tipo. Se conserva ese componente y se suma la mano de
+obra del catálogo WhatsApp (29 dic 2026): 100+185=285, 120+290=410,
+plafón 200+160–175=360–375. Antes (23 dic): 140+185=325, 140+290=430. Investigaciones locales:
 `~/workspace/mai-drywall-investigacion/precios-mano-obra.md` y
 `materiales-homedepot.md`. Presentación y patrones de tablarroqueros
 (26 dic 2026): `~/workspace/mai-drywall-investigacion/presentacion-tablarroqueros.md`.
