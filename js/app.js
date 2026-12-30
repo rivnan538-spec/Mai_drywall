@@ -1,5 +1,4 @@
-/* Mai Drywall — lógica. Datos en js/catalogo.js. Solo tablaroca, solamente
-   en Puebla y alrededores cercanos. Soy Elioth: yo mido e instalo. */
+/* Mai — Tablaroca en Puebla. Lógica; datos en js/catalogo.js. */
 (function () {
   "use strict";
   var estado = { servicio: null, fotoSeleccionada: false, estimado: null,
@@ -25,72 +24,31 @@
     window.scrollTo(0, 0);
   }
 
-  /* ---------- Servicios + buscador ---------- */
-  var ORDEN_GRUPOS = ["Muros y divisiones", "Plafones y cajillos",
-                      "Nichos, gabinetes y clósets", "Entradas, arcos y reparaciones", "Visita técnica"];
-  function pintarServicios(filtro) {
+  /* ---------- Servicios ---------- */
+  function pintarServicios() {
     var contenedor = $("lista-servicios");
     contenedor.innerHTML = "";
-    var q = normalizar(filtro).trim();
-    var visibles = 0;
-    ORDEN_GRUPOS.forEach(function (grupo) {
-      var delGrupo = SERVICIOS.filter(function (servicio) {
-        if (servicio.grupo !== grupo) return false;
-        var texto = normalizar(servicio.nombre + " " + servicio.sinonimos + " " + servicio.nota);
-        return !q || q.split(/\s+/).every(function (p) { return texto.indexOf(p) !== -1; });
+    var rejilla = document.createElement("div");
+    rejilla.className = "rejilla-catalogo";
+    SERVICIOS.forEach(function (servicio) {
+      var tarjeta = document.createElement("article");
+      tarjeta.className = "tarjeta-catalogo";
+      tarjeta.innerHTML = '<div class="galeria-trabajo"><img class="galeria-principal" alt="" loading="lazy">' +
+        '<span class="foto-referencia">Foto de referencia</span></div><div class="tarjeta-cuerpo">' +
+        '<span class="nombre"></span><span class="nota"></span><span class="precio"></span>' +
+        '<button type="button" class="boton boton-cotizar">Cotizar</button></div>';
+      var img = tarjeta.querySelector(".galeria-principal");
+      img.src = servicio.imagen;
+      img.alt = "Foto de referencia: " + servicio.nombre;
+      tarjeta.querySelector(".nombre").textContent = servicio.nombre;
+      tarjeta.querySelector(".nota").textContent = servicio.nota;
+      tarjeta.querySelector(".precio").textContent = servicio.precio;
+      tarjeta.querySelector(".boton-cotizar").addEventListener("click", function () {
+        abrirCotizacion(servicio);
       });
-      if (!delGrupo.length) return;
-      var titulo = document.createElement("h3");
-      titulo.className = "grupo-titulo";
-      titulo.textContent = grupo;
-      contenedor.appendChild(titulo);
-      var rejilla = document.createElement("div");
-      rejilla.className = "rejilla-catalogo";
-      delGrupo.forEach(function (servicio) {
-        visibles++;
-        var tarjeta = document.createElement("article");
-        tarjeta.className = "tarjeta-catalogo";
-        tarjeta.innerHTML = '<div class="galeria-trabajo"><img class="galeria-principal" alt="" loading="lazy">' +
-          '<span class="foto-referencia">Foto de referencia</span>' +
-          '<div class="galeria-miniaturas"></div></div><div class="tarjeta-cuerpo">' +
-          '<span class="nombre"></span><span class="precio"></span><span class="nota"></span>' +
-          '<span class="incluye"></span><span class="no-incluye"></span>' +
-          '<button type="button" class="boton boton-cotizar">Cotizar por WhatsApp</button></div>';
-        var img = tarjeta.querySelector(".galeria-principal");
-        var fotos = [servicio.imagen].concat(servicio.galeria || []);
-        img.src = fotos[0];
-        img.alt = "Foto de referencia: " + servicio.nombre;
-        var miniaturas = tarjeta.querySelector(".galeria-miniaturas");
-        fotos.forEach(function (foto, indice) {
-          var mini = document.createElement("button");
-          mini.type = "button";
-          mini.className = "miniatura" + (indice === 0 ? " activa" : "");
-          mini.setAttribute("aria-label", "Ver foto de referencia " + (indice + 1) + " de " + servicio.nombre);
-          var miniImg = document.createElement("img");
-          miniImg.src = foto;
-          miniImg.alt = "";
-          miniImg.loading = "lazy";
-          mini.appendChild(miniImg);
-          mini.addEventListener("click", function () {
-            img.src = foto;
-            miniaturas.querySelectorAll(".miniatura").forEach(function (m) { m.classList.remove("activa"); });
-            mini.classList.add("activa");
-          });
-          miniaturas.appendChild(mini);
-        });
-        tarjeta.querySelector(".nombre").textContent = servicio.nombre;
-        tarjeta.querySelector(".precio").textContent = servicio.precio;
-        tarjeta.querySelector(".nota").textContent = servicio.nota;
-        tarjeta.querySelector(".incluye").textContent = servicio.incluye || "";
-        tarjeta.querySelector(".no-incluye").textContent = servicio.noIncluye || "";
-        tarjeta.querySelector(".boton-cotizar").addEventListener("click", function () {
-          abrirCotizacion(servicio);
-        });
-        rejilla.appendChild(tarjeta);
-      });
-      contenedor.appendChild(rejilla);
+      rejilla.appendChild(tarjeta);
     });
-    $("sin-resultados").classList.toggle("oculto", visibles > 0);
+    contenedor.appendChild(rejilla);
   }
 
   /* ---------- Calculadora ---------- */
@@ -133,7 +91,7 @@
       "Con material: " + rango(e.matMin, e.matMax)
     ];
     if (e.esRango) {
-      lineas.push("Con material, rango según perímetro y tipo de plafón; mano de obra fija. El punto exacto te lo confirmo por escrito en WhatsApp antes de empezar.");
+      lineas.push("Con material: rango según perímetro y tipo. Punto exacto por WhatsApp antes de empezar.");
     } else {
       lineas.push("Total fijo según esa medida.");
     }
@@ -228,7 +186,7 @@
 
   function construirMensajeDesde(servicio, datos, estimado, fotoSeleccionada) {
     var lineas = [
-      "Hola Elioth, quiero cotizar tablaroca en Puebla.",
+      "Hola, quiero cotizar tablaroca en Puebla.",
       "",
       "Trabajo: " + servicio.nombre,
       "Precio: " + servicio.precio
@@ -246,9 +204,9 @@
       lineas.push("Cálculo de la calculadora: " + textoEstimado(estimado));
     }
     if (servicio.id === "visita-tecnica") {
-      lineas.push("Quiero agendar la visita técnica de $100 (incluye hoja de materiales y cantidades, cotización de costo y tiempo de entrega).");
+      lineas.push("Quiero agendar la visita técnica de $150 (medidas en mi casa, cálculo preciso de material, tiempos de entrega y cotización final; se resta si adquiero el trabajo).");
     }
-    if (datos.urgencia) lineas.push("Urgencia: " + datos.urgencia);
+    if (datos.urgencia) lineas.push("¿Qué tan urgente es el trabajo?: " + datos.urgencia);
     if (datos.fecha) lineas.push("Fecha deseada: " + datos.fecha);
     lineas.push("");
     lineas.push(fotoSeleccionada
@@ -297,18 +255,15 @@
   }
 
   function iniciar() {
-    var enlace = enlaceWhatsApp("Hola Elioth, quiero cotizar tablaroca en Puebla. ¿Me ayudas con mi trabajo?");
-    ["btn-whatsapp", "btn-whatsapp-top", "btn-whatsapp-hero"].forEach(function (id) {
+    var enlace = enlaceWhatsApp("Hola, quiero cotizar tablaroca en Puebla.");
+    ["btn-whatsapp-top", "btn-whatsapp-hero"].forEach(function (id) {
       if ($(id)) $(id).href = enlace;
     });
     $("campo-fecha").min = hoyLocal();
 
-    pintarServicios("");
-    $("buscador").addEventListener("input", function (e) { pintarServicios(e.target.value); });
-
-    $("btn-no-veo").addEventListener("click", function () {
-      abrirCotizacion({ id: "otro", nombre: "Otro trabajo de tablaroca / cotización personal",
-                        precio: "Cotización personal con visita", nota: "", sinonimos: "" });
+    pintarServicios();
+    $("btn-visita").addEventListener("click", function () {
+      abrirCotizacion(SERVICIO_VISITA);
     });
 
     ["calc-tipo", "calc-largo", "calc-medida2"].forEach(function (id) {
@@ -324,7 +279,7 @@
       var cierre = estimado.esRango
         ? "¿Me confirmas el punto exacto con material según perímetro y tipo?"
         : "Ese es el total fijo según la medida. ¿Agendamos?";
-      var mensaje = "Hola Elioth, quiero cotizar tablaroca en Puebla.\n\n" +
+      var mensaje = "Hola, quiero cotizar tablaroca en Puebla.\n\n" +
         textoEstimado(estimado) + "\n\n" + cierre;
       window.open(enlaceWhatsApp(mensaje), "_blank");
     });
