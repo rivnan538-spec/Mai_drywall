@@ -1,19 +1,24 @@
 # Mai — Tablaroca en Puebla
 
 Sitio estático, texto corto. Sin nombre personal en la página.
-Solamente Puebla y alrededores. Cotización por WhatsApp `wa.me/522212526337`.
+Solamente Puebla. Cotización por WhatsApp `wa.me/522212526337`.
 
 Repo: `rivnan538-spec/Mai_drywall` · Vivo: https://rivnan538-spec.github.io/Mai_drywall/
 
 ## Estructura de la página (29 dic 2026, noche)
 
 1. Hero: «Tablaroca en Puebla», descripción corta, foto de techo falso en
-   proceso con luminarias, badge «Solamente Puebla y alrededores» abajo
+   proceso con luminarias, badge «Solamente Puebla» abajo
    dentro del recuadro.
-2. **Visita técnica hasta arriba — $150**: «¿No sabes tus medidas ni qué
-   medir?» Medidas en casa, cálculo preciso de material, tiempos de
-   entrega, cotización de material y mano de obra final; se respeta la
-   cotización y **si adquiere el trabajo se restan los $150**.
+2. **Visita técnica hasta arriba**: «Primero hay que tomar medidas.
+   Visita técnica por $150. Te entrego tu cotización con material
+   preciso que se va a ocupar, medidas y volumen total de área a
+   trabajar, y una cotización final con mano de obra y con material,
+   con una vigencia de 15 días. Sin sorpresas después: pagas lo que se
+   te dijo.» Todo trabajo requiere visita técnica: muros $100,
+   techos/plafones $120, nichos/clósets/gabinetes $150, general $150;
+   se toma a cuenta de la cotización si se realiza el trabajo. Sin
+   promesa de tiempos.
 3. «¿Ya tienes tus medidas?» — solo 5 servicios, una frase corta y precio
    fijo por m² cada uno. Clic → formulario (medidas, foto, dirección
    completa, código postal, **urgencia: De inmediato / Esta semana /
@@ -29,7 +34,7 @@ Repo: `rivnan538-spec/Mai_drywall` · Vivo: https://rivnan538-spec.github.io/Mai
 | Techo falso / plafón | $200/m² | $360–$375/m² |
 | Nichos / gabinetes TV | $500/m² de frente | según cotización |
 | Clóset | $500/m² frontal | según cotización |
-| Visita técnica | **$150** (se resta al contratar) | — |
+| Visita técnica | muros **$100** · techos/plafones **$120** · nichos/clósets/gabinetes **$150** · general **$150** (se toma a cuenta si se realiza el trabajo) | — |
 
 Fuera del catálogo visible por ahora: cajillo, lambrín, división, curvo,
 entradas y reparaciones. Sus imágenes viejas siguen en `assets/` sin uso.
@@ -51,7 +56,7 @@ propias terminadas.
 | `assets/visita-tecnica.jpg` | Visita técnica (**pendiente imagen definitiva**) |
 | `assets/logo-mai.jpg` | Logo Mai, sin rediseñar |
 
-**Imagen de visita técnica pendiente:** Elioth mandará una. La actual es
+**Imagen de visita técnica pendiente:** pendiente de que se mande una. La actual es
 la hoja de ejemplo con plano recortada (sin la cotización vieja de
 $3,225). Para reemplazarla: guarda la nueva como
 `assets/visita-tecnica.jpg` (JPG, ~900 px de ancho) y vuelve a subir.
