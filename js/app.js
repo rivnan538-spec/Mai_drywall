@@ -188,7 +188,7 @@
 
   function construirMensajeDesde(servicio, datos, estimado, fotoSeleccionada) {
     var lineas = [
-      "Hola, quiero cotizar tablaroca en Puebla.",
+      "Hola, bienvenido a Mai. En un momento tengo tu cotización.",
       "",
       "Trabajo: " + servicio.nombre,
       "Precio: " + servicio.precio
@@ -260,7 +260,7 @@
   }
 
   function iniciar() {
-    var enlace = enlaceWhatsApp("Hola, quiero cotizar tablaroca en Puebla.");
+    var enlace = enlaceWhatsApp("Hola, bienvenido a Mai. En un momento tengo tu cotización.");
     ["btn-whatsapp-top", "btn-whatsapp-hero"].forEach(function (id) {
       if ($(id)) $(id).href = enlace;
     });
@@ -284,7 +284,7 @@
       var cierre = estimado.esRango
         ? "¿Me confirmas el punto exacto con material según perímetro y tipo?"
         : "Ese es el total fijo según la medida. ¿Agendamos?";
-      var mensaje = "Hola, quiero cotizar tablaroca en Puebla.\n\n" +
+      var mensaje = "Hola, bienvenido a Mai. En un momento tengo tu cotización.\n\n" +
         textoEstimado(estimado) + "\nVisita técnica para este trabajo: " +
         dinero(estimado.visitaPrecio) +
         " (se toma a cuenta de la cotización si se realiza el trabajo).\n\n" + cierre;
