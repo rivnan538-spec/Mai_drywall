@@ -35,7 +35,7 @@
       tarjeta.className = "tarjeta-catalogo";
       tarjeta.innerHTML = '<div class="galeria-trabajo"><img class="galeria-principal" alt="" loading="lazy">' +
         '<span class="foto-referencia">Foto de referencia</span></div><div class="tarjeta-cuerpo">' +
-        '<span class="nombre"></span><span class="nota"></span><span class="precio"></span>' +
+        '<span class="nombre"></span><span class="nota"></span><span class="precio"></span><span class="visita-servicio"></span>' +
         '<button type="button" class="boton boton-cotizar">Cotizar</button></div>';
       var img = tarjeta.querySelector(".galeria-principal");
       img.src = servicio.imagen;
@@ -43,6 +43,8 @@
       tarjeta.querySelector(".nombre").textContent = servicio.nombre;
       tarjeta.querySelector(".nota").textContent = servicio.nota;
       tarjeta.querySelector(".precio").textContent = servicio.precio;
+      tarjeta.querySelector(".visita-servicio").textContent =
+        "Visita técnica: " + dinero(servicio.visitaPrecio) + " · se toma a cuenta si se realiza el trabajo";
       tarjeta.querySelector(".boton-cotizar").addEventListener("click", function () {
         abrirCotizacion(servicio);
       });
@@ -58,7 +60,7 @@
     var area = largo * medida2;
     return {
       tipo: tipo, etiqueta: t.etiqueta, servicioId: t.servicioId, esRango: !!t.esRango,
-      largo: largo, medida2: medida2, area: area,
+      largo: largo, medida2: medida2, area: area, visitaPrecio: t.visitaPrecio,
       moMin: area * t.moMin, moMax: area * t.moMax,
       matMin: area * t.matMin, matMax: area * t.matMax
     };
@@ -204,7 +206,10 @@
       lineas.push("Cálculo de la calculadora: " + textoEstimado(estimado));
     }
     if (servicio.id === "visita-tecnica") {
-      lineas.push("Quiero agendar la visita técnica de $150 (medidas en mi casa, cálculo preciso de material, tiempos de entrega y cotización final; se resta si adquiero el trabajo).");
+      lineas.push("Quiero agendar la visita técnica general de $150 (cotización con material preciso, medidas y volumen total de área a trabajar, vigencia de 15 días; se toma a cuenta de la cotización si se realiza el trabajo).");
+    } else if (servicio.visitaPrecio) {
+      lineas.push("Visita técnica para este trabajo: " + dinero(servicio.visitaPrecio) +
+        " (se toma a cuenta de la cotización si se realiza el trabajo).");
     }
     if (datos.urgencia) lineas.push("¿Qué tan urgente es el trabajo?: " + datos.urgencia);
     if (datos.fecha) lineas.push("Fecha deseada: " + datos.fecha);
@@ -280,7 +285,9 @@
         ? "¿Me confirmas el punto exacto con material según perímetro y tipo?"
         : "Ese es el total fijo según la medida. ¿Agendamos?";
       var mensaje = "Hola, quiero cotizar tablaroca en Puebla.\n\n" +
-        textoEstimado(estimado) + "\n\n" + cierre;
+        textoEstimado(estimado) + "\nVisita técnica para este trabajo: " +
+        dinero(estimado.visitaPrecio) +
+        " (se toma a cuenta de la cotización si se realiza el trabajo).\n\n" + cierre;
       window.open(enlaceWhatsApp(mensaje), "_blank");
     });
 
